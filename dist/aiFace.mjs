@@ -7,19 +7,19 @@ var en$2 = {
 	"aiFace.entry.description": "Find where a face is and its expressions with the camera. Uses MediaPipe."
 };
 var ja$2 = {
-	"aiFace.entry.name": "AIカメラ 顔",
+	"aiFace.entry.name": "AIカメラ（顔）",
 	"aiFace.entry.description": "カメラで顔の場所や表情を見つけます。MediaPipe を使っています。"
 };
 var translations$1 = {
 	en: en$2,
 	ja: ja$2,
 	"ja-Hira": {
-	"aiFace.entry.name": "AIカメラ かお",
+	"aiFace.entry.name": "AIカメラ（かお）",
 	"aiFace.entry.description": "カメラで かおのばしょや ひょうじょうを みつけます。MediaPipe をつかっています。"
 }
 };
 
-var version$1 = "0.1.2";
+var version$1 = "0.1.3";
 
 /**
  * This is an extension for Xcratch.
@@ -40,7 +40,7 @@ var entry = {
   get name() {
     return formatMessage$1({
       id: 'aiFace.entry.name',
-      defaultMessage: 'AIカメラ 顔',
+      defaultMessage: 'AIカメラ（顔）',
       description: 'name of the extension'
     });
   },
@@ -784,7 +784,7 @@ var en = {
 	"aiFace.expression.browUp": "eyebrows up"
 };
 var ja = {
-	"aiFace.name": "AIカメラ 顔",
+	"aiFace.name": "AIカメラ（顔）",
 	"aiFace.videoToggle": "ビデオを [VIDEO_STATE] にする",
 	"aiFace.setVideoTransparency": "ビデオの透明度を [TRANSPARENCY] にする",
 	"aiFace.startDetection": "顔の検出を始める",
@@ -820,7 +820,7 @@ var translations = {
 	en: en,
 	ja: ja,
 	"ja-Hira": {
-	"aiFace.name": "AIカメラ かお",
+	"aiFace.name": "AIカメラ（かお）",
 	"aiFace.videoToggle": "ビデオを [VIDEO_STATE] にする",
 	"aiFace.setVideoTransparency": "ビデオのとうめいどを [TRANSPARENCY] にする",
 	"aiFace.startDetection": "かおをみつけはじめる",
@@ -1741,7 +1741,7 @@ var ExtensionBlocks = /*#__PURE__*/function () {
     get: function get() {
       return formatMessage({
         id: 'aiFace.name',
-        default: 'AIカメラ 顔',
+        default: 'AIカメラ（顔）',
         description: 'name of the extension'
       });
     }
