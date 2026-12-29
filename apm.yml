@@ -1,0 +1,9 @@
+name: xcx-ai-face
+version: 1.0.0
+description: APM project for xcx-ai-face
+dependencies:
+  apm:
+  - xcratch/xcratch-skills
+  mcp: []
+includes: auto
+scripts: {}
