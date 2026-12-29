@@ -69,6 +69,8 @@ Google の [MediaPipe](https://ai.google.dev/edge/mediapipe/solutions/guide) を
 - [このサンプルを Xcratch で開く](https://xcratch.github.io/editor/#https://asondemita.github.io/xcx-ai-face/projects/face-tracking.sb3)（拡張機能も一緒に読みこまれます。🏁 を押して、カメラを許可してください）
 - ファイルは [projects/face-tracking.sb3](projects/face-tracking.sb3) です。
 
+<iframe src="https://xcratch.github.io/editor/player#https://asondemita.github.io/xcx-ai-face/projects/face-tracking.sb3" width="540px" height="460px" allow="camera"></iframe>
+
 「鼻」を「右目」や「おでこ」に変えたり、スプライトのコスチュームをめがねや帽子にかえたりして、ためしてみましょう。
 点と線がじゃまなときは、「顔の検出を始める」の下に「検出した点を [隠す]」を入れます。
 
