@@ -21,7 +21,7 @@ const entry = {
     get name () {
         return formatMessage({
             id: 'aiFace.entry.name',
-            defaultMessage: 'AIカメラ 顔',
+            defaultMessage: 'AIカメラ（顔）',
             description: 'name of the extension'
         });
     },

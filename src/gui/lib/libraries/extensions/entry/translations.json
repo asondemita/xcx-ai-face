@@ -4,11 +4,11 @@
     "aiFace.entry.description": "Find where a face is and its expressions with the camera. Uses MediaPipe."
   },
   "ja": {
-    "aiFace.entry.name": "AIカメラ 顔",
+    "aiFace.entry.name": "AIカメラ（顔）",
     "aiFace.entry.description": "カメラで顔の場所や表情を見つけます。MediaPipe を使っています。"
   },
   "ja-Hira": {
-    "aiFace.entry.name": "AIカメラ かお",
+    "aiFace.entry.name": "AIカメラ（かお）",
     "aiFace.entry.description": "カメラで かおのばしょや ひょうじょうを みつけます。MediaPipe をつかっています。"
   }
 }

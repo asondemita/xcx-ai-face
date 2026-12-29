@@ -84,7 +84,7 @@ describe("blockClass", () => {
         const collector = new blockClass(runtime);
         const info = collector.getInfo();
         Object.values(info.menus).forEach(menu => collector[menu.items]());
-        expect(blockClass.EXTENSION_NAME).toBe("AIカメラ 顔");
+        expect(blockClass.EXTENSION_NAME).toBe("AIカメラ（顔）");
         expect(ids.size).toBeGreaterThan(20);
         ids.forEach(id => expect(id).toMatch(/^aiFace\./));
         ["en", "ja", "ja-Hira"].forEach(locale => {
@@ -101,12 +101,12 @@ describe("blockClass", () => {
     });
 
     test("the extension is named in every language", () => {
-        expect(blockClass.EXTENSION_NAME).toBe("AIカメラ 顔");
-        expect(translations.ja["aiFace.name"]).toBe("AIカメラ 顔");
-        expect(translations["ja-Hira"]["aiFace.name"]).toBe("AIカメラ かお");
+        expect(blockClass.EXTENSION_NAME).toBe("AIカメラ（顔）");
+        expect(translations.ja["aiFace.name"]).toBe("AIカメラ（顔）");
+        expect(translations["ja-Hira"]["aiFace.name"]).toBe("AIカメラ（かお）");
         expect(translations.en["aiFace.name"]).toBe("AI Camera Face");
-        expect(entryTranslations.ja["aiFace.entry.name"]).toBe("AIカメラ 顔");
-        expect(entryTranslations["ja-Hira"]["aiFace.entry.name"]).toBe("AIカメラ かお");
+        expect(entryTranslations.ja["aiFace.entry.name"]).toBe("AIカメラ（顔）");
+        expect(entryTranslations["ja-Hira"]["aiFace.entry.name"]).toBe("AIカメラ（かお）");
         expect(entryTranslations.en["aiFace.entry.name"]).toBe("AI Camera Face");
         ["en", "ja", "ja-Hira"].forEach(locale => {
             expect(entryTranslations[locale]["aiFace.entry.description"]).toMatch(/MediaPipe/);

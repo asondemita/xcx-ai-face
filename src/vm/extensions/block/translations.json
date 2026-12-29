@@ -33,7 +33,7 @@
         "aiFace.expression.browUp": "eyebrows up"
     },
     "ja": {
-        "aiFace.name": "AIカメラ 顔",
+        "aiFace.name": "AIカメラ（顔）",
         "aiFace.videoToggle": "ビデオを [VIDEO_STATE] にする",
         "aiFace.setVideoTransparency": "ビデオの透明度を [TRANSPARENCY] にする",
         "aiFace.startDetection": "顔の検出を始める",
@@ -66,7 +66,7 @@
         "aiFace.expression.browUp": "まゆを上げる"
     },
     "ja-Hira": {
-        "aiFace.name": "AIカメラ かお",
+        "aiFace.name": "AIカメラ（かお）",
         "aiFace.videoToggle": "ビデオを [VIDEO_STATE] にする",
         "aiFace.setVideoTransparency": "ビデオのとうめいどを [TRANSPARENCY] にする",
         "aiFace.startDetection": "かおをみつけはじめる",
