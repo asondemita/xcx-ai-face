@@ -147,7 +147,6 @@ git -c http.postBuffer=157286400 push origin vX.Y.Z
 
 - [MediaPipe](https://github.com/google-ai-edge/mediapipe)（Apache License 2.0）の `@mediapipe/tasks-vision` と、Google が公開している顔の検出モデル（Face Landmarker）を使っています。WASM とモデルは `dist/` に同梱して再配布しています。
 - MediaPipe は Google LLC の商標です。この拡張機能は Google が作ったものではありません。
-- この拡張機能は「[AIカメラ](https://asondemita.github.io/xcx-mediapipe/)」から顔の部分を分けたものです。
 
 ## ホームページ
 
