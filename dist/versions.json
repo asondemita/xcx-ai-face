@@ -1,0 +1,11 @@
+{
+  "extensionId": "aiFace",
+  "versions": [
+    {
+      "version": "0.1.0",
+      "buildDate": "2026-12-29T10:04:11.316Z",
+      "module": "0.1.0/aiFace.mjs"
+    }
+  ],
+  "latest": "0.1.0"
+}
