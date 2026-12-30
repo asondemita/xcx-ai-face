@@ -3,7 +3,7 @@
 カメラにうつった **顔** の場所や表情を見つけられる [Xcratch](https://xcratch.github.io/) の拡張機能です。
 Google の [MediaPipe](https://ai.google.dev/edge/mediapipe/solutions/guide) を使って、鼻・目・口などの場所をステージの座標で調べたり、笑顔や口の開きぐあいを数で調べたりできます。
 
-体の動きを調べたいときは「[AIカメラ（体）](https://asondemita.github.io/xcx-ai-body/)」、犬や猫などの物を見つけたいときは「[AIカメラ（物）](https://asondemita.github.io/xcx-ai-object/)」を使ってください（それぞれ別の拡張機能です）。
+体の動きを調べたいときは「[AIカメラ（体）](https://asondemita.github.io/xcx-ai-body/)」、手の形や指先の場所を調べたいときは「[AIカメラ（手）](https://asondemita.github.io/xcx-ai-hand/)」、犬や猫などの物を見つけたいときは「[AIカメラ（物）](https://asondemita.github.io/xcx-ai-object/)」を使ってください（それぞれ別の拡張機能です）。
 
 ## 使い方（Xcratch への入れ方）
 
