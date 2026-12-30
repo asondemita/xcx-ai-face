@@ -8,15 +8,18 @@ Google の [MediaPipe](https://ai.google.dev/edge/mediapipe/solutions/guide) を
 ## 使い方（Xcratch への入れ方）
 
 1. [Xcratch エディタ](https://xcratch.github.io/editor) を開く
-2. 左下の「拡張機能を追加」ボタンを押す
-3. 「Extension Loader」を選ぶ
-4. 入力欄に、次の URL を貼り付ける
+2. 「新しいプロジェクト」をクリックする
+3. 左下の「拡張機能を追加」ボタンを押す
+4. 「拡張機能を読み込む」を選ぶ
+5. 入力欄に、次の URL を貼り付ける
 
    ```
    https://asondemita.github.io/xcx-ai-face/dist/aiFace.mjs
    ```
 
-5. 「OK」を押すと、「AIカメラ（顔）」のブロックが使えるようになります
+   <input type="button" value="URL をコピー" onclick="navigator.clipboard.writeText('https://asondemita.github.io/xcx-ai-face/dist/aiFace.mjs');this.value='コピーしました'">
+
+6. 「OK」を押すと、「AIカメラ（顔）」のブロックが使えるようになります
 
 カメラを使うので、ブラウザが「カメラの使用を許可しますか？」と聞いてきたら「許可」を選んでください。
 
@@ -29,18 +32,27 @@ Google の [MediaPipe](https://ai.google.dev/edge/mediapipe/solutions/guide) を
 ## できること（ブロック一覧）
 
 **ビデオ**
-- **ビデオを ( ) にする**（「入」／「切」／「左右反転」。「入」は鏡のようにうつります）
-- **ビデオの透明度を ( ) にする**（0 でくっきり、100 でとうめい）
+
+| ブロック | 説明 |
+|---|---|
+| <img src="images/blocks/videoToggle.png" width="180" alt="ビデオを [入] にする"> | 「入」／「切」／「左右反転」。「入」は鏡のようにうつります |
+| <img src="images/blocks/setVideoTransparency.png" width="211" alt="ビデオの透明度を [50] にする"> | 0 でくっきり、100 でとうめい |
 
 **検出**
-- **顔の検出を始める**（はじめて使うときはモデルを取りよせるので、少し時間がかかります。ビデオが「切」のときは自動で「入」になります）
-- **顔の検出を止める**
-- **検出した点を ( )**（「隠す」／「表示する」。見つけた顔の点と線は、**最初から** ステージに重ねて描かれます。いらないときは「隠す」で消します）
-- **顔がみつかった**（顔が今うつっているかどうか。「もし」や「〜まで待つ」に入れて使います）
+
+| ブロック | 説明 |
+|---|---|
+| <img src="images/blocks/startDetection.png" width="141" alt="顔の検出を始める"> | はじめて使うときはモデルを取りよせるので、少し時間がかかります。ビデオが「切」のときは自動で「入」になります |
+| <img src="images/blocks/stopDetection.png" width="141" alt="顔の検出を止める"> |  |
+| <img src="images/blocks/setLandmarksVisible.png" width="175" alt="検出した点を [隠す]"> | 「隠す」／「表示する」。見つけた顔の点と線は、**最初から** ステージに重ねて描かれます。いらないときは「隠す」で消します |
+| <img src="images/blocks/isFound.png" width="149" alt="顔がみつかった"> | 顔が今うつっているかどうか。「もし」や「〜まで待つ」に入れて使います |
 
 **顔**（2 人うつっているときは、ステージの左にある顔を調べます）
-- **顔の ( ) の ( )**（顔の場所をステージの x 座標・y 座標で調べます。場所は 鼻・右目・左目・上くちびる・下くちびる・口の右はし・口の左はし・おでこ・あご から選べます）
-- **顔の ( ) の強さ**（笑顔・口を開ける・口をすぼめる・右目を閉じる・左目を閉じる・まゆを上げる の強さを 0〜100 で調べます。顔が見つかっていないときは空になります）
+
+| ブロック | 説明 |
+|---|---|
+| <img src="images/blocks/facePosition.png" width="206" alt="顔の [鼻] の [x座標]"> | 顔の場所をステージの x 座標・y 座標で調べます。場所は 鼻・右目・左目・上くちびる・下くちびる・口の右はし・口の左はし・おでこ・あご から選べます |
+| <img src="images/blocks/faceExpression.png" width="178" alt="顔の [笑顔] の強さ"> | 笑顔・口を開ける・口をすぼめる・右目を閉じる・左目を閉じる・まゆを上げる の強さを 0〜100 で調べます。顔が見つかっていないときは空になります |
 
 ### おぼえておくこと
 
@@ -55,16 +67,7 @@ Google の [MediaPipe](https://ai.google.dev/edge/mediapipe/solutions/guide) を
 顔の検出を始めて、スプライト（赤い鼻）を鼻の場所に動かしつづけます。顔が見つからない間は、スプライトを隠します。
 検出した点は最初から表示されるので、表示するためのブロックは入れていません。
 
-```
-🏁 が押されたとき
-顔の検出を始める
-ずっと
-  もし <顔がみつかった> なら
-    表示する
-    x座標を (顔の [鼻] の [x座標])、y座標を (顔の [鼻] の [y座標]) にする
-  でなければ
-    隠す
-```
+<img src="images/sample.png" width="581" alt="🏁 が押されたとき / 顔の検出を始める / ずっと { もし ＜顔がみつかった＞ なら { 表示する / x座標を (顔の [鼻] の [x座標])、y座標を (顔の [鼻] の [y座標]) にする } でなければ { 隠す } }">
 
 - [このサンプルを Xcratch で開く](https://xcratch.github.io/editor/#https://asondemita.github.io/xcx-ai-face/projects/face-tracking.sb3)（拡張機能も一緒に読みこまれます。🏁 を押して、カメラを許可してください）
 - ファイルは [projects/face-tracking.sb3](projects/face-tracking.sb3) です。
@@ -135,10 +138,14 @@ npm run bundle-assets   # WASM をコピーし、モデルがなければ取り�
 
 `projects/face-tracking.sb3` は `python3 scripts/make-sample-project.py` で作っています。ブロックの名前を変えたときは作り直してください（サンプルが今のブロックだけを使っているかは、テストで確かめています）。
 
+### ブロックの画像を作り直すとき
+
+`images/` にあるブロックの画像は `npm run capture-blocks` で作っています（Google Chrome が必要です）。ヘッドレスの Chrome で Xcratch のエディタを開き、手元の `dist/` と `projects/` を読みこませて、ブロックを 1 つずつ切り出します。ブロックの名前やサンプルプログラムを変えたときは、`npm run build` のあとに作り直して、README の `<img>` も出力された行に合わせて直してください。
+
 ### バージョンアップと公開
 
 `npm version patch`（または `minor` / `major`）でバージョンを上げると、ビルド・`dist/{バージョン}/` の作成・`dist/versions.json` の更新・コミット・タグ付けが自動で行われます。
-そのあと `main` とタグ（`vX.Y.Z`）を push すると、GitHub Actions が `dist/`・`projects/`・`README.md` を GitHub Pages（`gh-pages` ブランチ）に公開します。
+そのあと `main` とタグ（`vX.Y.Z`）を push すると、GitHub Actions が `dist/`・`projects/`・`images/`・`README.md` を GitHub Pages（`gh-pages` ブランチ）に公開します。
 
 ```sh
 git -c http.postBuffer=157286400 push origin main
