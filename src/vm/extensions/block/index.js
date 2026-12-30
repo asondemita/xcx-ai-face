@@ -302,6 +302,13 @@ class ExtensionBlocks {
         this._overlayCtx = null;
         this._overlaySkinId = null;
         this._overlayDrawableId = null;
+
+        // The red stop button stops detecting, as the stop block does. The
+        // video stays as it is and the loaded model is kept. (The green flag
+        // stops everything first too; the start block then starts again.)
+        if (typeof runtime.on === 'function') {
+            runtime.on('PROJECT_STOP_ALL', () => this.stopDetection());
+        }
     }
 
     /**
@@ -351,7 +358,7 @@ class ExtensionBlocks {
                     blockType: BlockType.COMMAND,
                     text: formatMessage({
                         id: 'aiFace.startDetection',
-                        default: '顔の検出を始める',
+                        default: '顔をみつけはじめる',
                         description: 'start detecting faces'
                     })
                 },
@@ -360,7 +367,7 @@ class ExtensionBlocks {
                     blockType: BlockType.COMMAND,
                     text: formatMessage({
                         id: 'aiFace.stopDetection',
-                        default: '顔の検出を止める',
+                        default: '顔をみつけるのをやめる',
                         description: 'stop detecting faces'
                     })
                 },
@@ -369,7 +376,7 @@ class ExtensionBlocks {
                     blockType: BlockType.COMMAND,
                     text: formatMessage({
                         id: 'aiFace.setLandmarksVisible',
-                        default: '検出した点を [MODE]',
+                        default: 'みつけた点を [MODE]',
                         description: 'show or hide the detected landmarks on the stage'
                     }),
                     arguments: {
@@ -715,7 +722,7 @@ class ExtensionBlocks {
     // ---- Landmark overlay ----
 
     setLandmarksVisible (args) {
-        this._landmarksVisible = Cast.toString(args.MODE) === 'show';
+        this._landmarksVisible = Cast.toString(args.MODE) !== 'hide';
         this._drawOverlay();
     }
 

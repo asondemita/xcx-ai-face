@@ -441,6 +441,88 @@ describe("blockClass", () => {
         expect(block.isFound({})).toBe(false);
     });
 
+    test("the red stop button stops detecting and leaves the video as it is", async () => {
+        const handlers = {};
+        const runtime = makeRuntime();
+        runtime.on = jest.fn((name, handler) => {
+            handlers[name] = handler;
+        });
+        runtime.ioDevices.video.enableVideo = jest.fn(() => Promise.resolve());
+        runtime.ioDevices.video.disableVideo = jest.fn();
+        runtime.ioDevices.video.provider = { video: {} };
+        const block = new blockClass(runtime);
+        expect(runtime.on).toHaveBeenCalledWith("PROJECT_STOP_ALL", expect.any(Function));
+        const task = {};
+        block._task = task;
+        block._enabled = true;
+        block._setResult(faceResult([{ x: 0.5, y: 0.5 }]));
+        handlers.PROJECT_STOP_ALL();
+        expect(block._enabled).toBe(false);
+        expect(block.isFound({})).toBe(false);
+        // the video is not turned off, its mirroring is kept, and the model stays loaded
+        expect(runtime.ioDevices.video.disableVideo).not.toHaveBeenCalled();
+        expect(runtime.ioDevices.video.enableVideo).not.toHaveBeenCalled();
+        expect(runtime.ioDevices.video.mirror).toBe(true);
+        expect(runtime.ioDevices.video.provider.video).toBeDefined();
+        expect(block._task).toBe(task);
+
+        // the green flag stops everything first; the start block then starts again
+        await block.startDetection({});
+        expect(block._enabled).toBe(true);
+    });
+
+    test("stopping while the model is loading does not start the loop, and starting again does", async () => {
+        const handlers = {};
+        const runtime = makeRuntime();
+        runtime.on = (name, handler) => {
+            handlers[name] = handler;
+        };
+        runtime.ioDevices.video.provider = { video: {} };
+        const block = new blockClass(runtime);
+        let loaded;
+        const loading = new Promise(resolve => {
+            loaded = resolve;
+        });
+        block._loadTask = jest.fn(() => loading);
+        block._scheduleLoop = jest.fn();
+        const first = block.startDetection({});
+        handlers.PROJECT_STOP_ALL();
+        expect(block._enabled).toBe(false);
+        const second = block.startDetection({});
+        loaded({});
+        await Promise.all([first, second]);
+        expect(block._enabled).toBe(true);
+        expect(block._scheduleLoop).toHaveBeenCalled();
+    });
+
+    test("the block texts say find, not detect, in Japanese", () => {
+        const info = new blockClass(makeRuntime()).getInfo();
+        const text = opcode => info.blocks.find(item => item.opcode === opcode).text;
+        expect(text("startDetection")).toBe("顔をみつけはじめる");
+        expect(text("stopDetection")).toBe("顔をみつけるのをやめる");
+        expect(text("setLandmarksVisible")).toBe("みつけた点を [MODE]");
+        expect(text("isFound")).toBe("顔がみつかった");
+        ["startDetection", "stopDetection", "setLandmarksVisible", "isFound"].forEach(opcode => {
+            expect(translations.ja[`aiFace.${opcode}`]).toBe(text(opcode));
+        });
+        expect(translations["ja-Hira"]["aiFace.startDetection"]).toBe("かおを みつけはじめる");
+        expect(translations["ja-Hira"]["aiFace.stopDetection"]).toBe("かおを みつけるのをやめる");
+        expect(translations["ja-Hira"]["aiFace.setLandmarksVisible"]).toBe("みつけたてんを [MODE]");
+        expect(translations["ja-Hira"]["aiFace.isFound"]).toBe("かおが みつかった");
+        Object.values(translations.ja).concat(Object.values(translations["ja-Hira"])).forEach(message => {
+            expect(message).not.toMatch(/検出|けんしゅつ/);
+        });
+    });
+
+    test("the points are hidden only by hide", () => {
+        const block = new blockClass(makeRuntime());
+        block.setLandmarksVisible({ MODE: "hide" });
+        expect(block._landmarksVisible).toBe(false);
+        // anything else shows them, as in the other AI Camera extensions
+        block.setLandmarksVisible({ MODE: "" });
+        expect(block._landmarksVisible).toBe(true);
+    });
+
     test("starting turns the video on when it is off, and waits for the model", async () => {
         const runtime = makeRuntime();
         runtime.ioDevices.video.enableVideo = jest.fn(() => Promise.resolve());

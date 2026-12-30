@@ -17,21 +17,21 @@
     {
       "opcode": "startDetection",
       "file": "images/blocks/startDetection.png",
-      "alt": "顔の検出を始める",
-      "width": 141,
+      "alt": "顔をみつけはじめる",
+      "width": 152,
       "height": 49
     },
     {
       "opcode": "stopDetection",
       "file": "images/blocks/stopDetection.png",
-      "alt": "顔の検出を止める",
-      "width": 141,
+      "alt": "顔をみつけるのをやめる",
+      "width": 173,
       "height": 49
     },
     {
       "opcode": "setLandmarksVisible",
       "file": "images/blocks/setLandmarksVisible.png",
-      "alt": "検出した点を [隠す]",
+      "alt": "みつけた点を [隠す]",
       "width": 175,
       "height": 49
     },
@@ -59,7 +59,7 @@
   ],
   "sample": {
     "file": "images/sample.png",
-    "alt": "🏁 が押されたとき / 顔の検出を始める / ずっと { もし ＜顔がみつかった＞ なら { 表示する / x座標を (顔の [鼻] の [x座標])、y座標を (顔の [鼻] の [y座標]) にする } でなければ { 隠す } }",
+    "alt": "🏁 が押されたとき / 顔をみつけはじめる / ずっと { もし ＜顔がみつかった＞ なら { 表示する / x座標を (顔の [鼻] の [x座標])、y座標を (顔の [鼻] の [y座標]) にする } でなければ { 隠す } }",
     "width": 581,
     "height": 324
   }
