@@ -1,5 +1,7 @@
 # AIカメラ（顔）
 
+<img src="src/gui/lib/libraries/extensions/entry/entry-icon.svg" width="300" alt="AIカメラ（顔） のアイコン">
+
 カメラにうつった **顔** の場所や表情を見つけられる [Xcratch](https://xcratch.github.io/) の拡張機能です。
 Google の [MediaPipe](https://ai.google.dev/edge/mediapipe/solutions/guide) を使って、鼻・目・口などの場所をステージの座標で調べたり、笑顔や口の開きぐあいを数で調べたりできます。
 
@@ -35,24 +37,24 @@ Google の [MediaPipe](https://ai.google.dev/edge/mediapipe/solutions/guide) を
 
 | ブロック | 説明 |
 |---|---|
-| <img src="images/blocks/videoToggle.png" width="180" alt="ビデオを [入] にする"> | 「入」／「切」／「左右反転」。「入」は鏡のようにうつります |
-| <img src="images/blocks/setVideoTransparency.png" width="211" alt="ビデオの透明度を [50] にする"> | 0 でくっきり、100 でとうめい |
+| <img src="images/blocks/videoToggle.png" width="180" style="max-width:none" alt="ビデオを [入] にする"> | 「入」／「切」／「左右反転」。「入」は鏡のようにうつります |
+| <img src="images/blocks/setVideoTransparency.png" width="211" style="max-width:none" alt="ビデオの透明度を [50] にする"> | 0 でくっきり、100 でとうめい |
 
 **検出**
 
 | ブロック | 説明 |
 |---|---|
-| <img src="images/blocks/startDetection.png" width="141" alt="顔の検出を始める"> | はじめて使うときはモデルを取りよせるので、少し時間がかかります。ビデオが「切」のときは自動で「入」になります |
-| <img src="images/blocks/stopDetection.png" width="141" alt="顔の検出を止める"> |  |
-| <img src="images/blocks/setLandmarksVisible.png" width="175" alt="検出した点を [隠す]"> | 「隠す」／「表示する」。見つけた顔の点と線は、**最初から** ステージに重ねて描かれます。いらないときは「隠す」で消します |
-| <img src="images/blocks/isFound.png" width="149" alt="顔がみつかった"> | 顔が今うつっているかどうか。「もし」や「〜まで待つ」に入れて使います |
+| <img src="images/blocks/startDetection.png" width="141" style="max-width:none" alt="顔の検出を始める"> | はじめて使うときはモデルを取りよせるので、少し時間がかかります。ビデオが「切」のときは自動で「入」になります |
+| <img src="images/blocks/stopDetection.png" width="141" style="max-width:none" alt="顔の検出を止める"> |  |
+| <img src="images/blocks/setLandmarksVisible.png" width="175" style="max-width:none" alt="検出した点を [隠す]"> | 「隠す」／「表示する」。見つけた顔の点と線は、**最初から** ステージに重ねて描かれます。いらないときは「隠す」で消します |
+| <img src="images/blocks/isFound.png" width="149" style="max-width:none" alt="顔がみつかった"> | 顔が今うつっているかどうか。「もし」や「〜まで待つ」に入れて使います |
 
 **顔**（2 人うつっているときは、ステージの左にある顔を調べます）
 
 | ブロック | 説明 |
 |---|---|
-| <img src="images/blocks/facePosition.png" width="206" alt="顔の [鼻] の [x座標]"> | 顔の場所をステージの x 座標・y 座標で調べます。場所は 鼻・右目・左目・上くちびる・下くちびる・口の右はし・口の左はし・おでこ・あご から選べます |
-| <img src="images/blocks/faceExpression.png" width="178" alt="顔の [笑顔] の強さ"> | 笑顔・口を開ける・口をすぼめる・右目を閉じる・左目を閉じる・まゆを上げる の強さを 0〜100 で調べます。顔が見つかっていないときは空になります |
+| <img src="images/blocks/facePosition.png" width="206" style="max-width:none" alt="顔の [鼻] の [x座標]"> | 顔の場所をステージの x 座標・y 座標で調べます。場所は 鼻・右目・左目・上くちびる・下くちびる・口の右はし・口の左はし・おでこ・あご から選べます |
+| <img src="images/blocks/faceExpression.png" width="178" style="max-width:none" alt="顔の [笑顔] の強さ"> | 笑顔・口を開ける・口をすぼめる・右目を閉じる・左目を閉じる・まゆを上げる の強さを 0〜100 で調べます。顔が見つかっていないときは空になります |
 
 ### おぼえておくこと
 
@@ -142,10 +144,12 @@ npm run bundle-assets   # WASM をコピーし、モデルがなければ取り�
 
 `images/` にあるブロックの画像は `npm run capture-blocks` で作っています（Google Chrome が必要です）。ヘッドレスの Chrome で Xcratch のエディタを開き、手元の `dist/` と `projects/` を読みこませて、ブロックを 1 つずつ切り出します。ブロックの名前やサンプルプログラムを変えたときは、`npm run build` のあとに作り直して、README の `<img>` も出力された行に合わせて直してください。
 
+`images/ogp.png` は、ページを共有したときに出る画像（og:image）です。拡張機能のアイコン（`entry-icon.svg`）を 1200×744 の PNG にしたもので、`_config.yml` で指定しています。アイコンを変えたときは、この PNG も作り直してください。
+
 ### バージョンアップと公開
 
 `npm version patch`（または `minor` / `major`）でバージョンを上げると、ビルド・`dist/{バージョン}/` の作成・`dist/versions.json` の更新・コミット・タグ付けが自動で行われます。
-そのあと `main` とタグ（`vX.Y.Z`）を push すると、GitHub Actions が `dist/`・`projects/`・`images/`・`README.md` を GitHub Pages（`gh-pages` ブランチ）に公開します。
+そのあと `main` とタグ（`vX.Y.Z`）を push すると、GitHub Actions が `dist/`・`projects/`・`images/`・`README.md`・拡張機能のアイコン（`entry-icon.svg`）を GitHub Pages（`gh-pages` ブランチ）に公開します。
 
 ```sh
 git -c http.postBuffer=157286400 push origin main
