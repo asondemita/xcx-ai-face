@@ -27,9 +27,9 @@ Google の [MediaPipe](https://ai.google.dev/edge/mediapipe/solutions/guide) を
 
 > ℹ️ **カメラの映像のあつかいについて**
 > - カメラの映像は、使っているパソコンやタブレットのブラウザの中だけで調べます。映像や検出した結果がサーバに送信されることはありません。
-> - 検出を始めるときに、検出用のプログラム（約 15MB）と顔のモデル（約 4MB）を取りよせます。そのためインターネットにつながっている必要があります。
+> - 検出を始めるときに、検出用のプログラム（約 15MB）とモデル（約 4MB）を取りよせます。そのためインターネットにつながっている必要があります。
 > - 取りよせる先は、この拡張機能を置いているのと同じサイト（`asondemita.github.io`）だけです。ほかのサイト（CDN など）は使いません。
-> - MediaPipe には、使われ方の統計（処理にかかった時間など）を Google に送るしくみが入っていますが、この拡張機能ではそれを止めてあります。
+> - MediaPipe には、使われ方の統計（機能の種類・処理時間など。映像は含みません）を Google に送るしくみがありますが、この拡張機能では取りのぞいてあります。
 
 ## できること（ブロック一覧）
 
@@ -40,20 +40,20 @@ Google の [MediaPipe](https://ai.google.dev/edge/mediapipe/solutions/guide) を
 | <img src="images/blocks/videoToggle.png" width="180" style="max-width:none" alt="ビデオを [入] にする"> | 「入」／「切」／「左右反転」。「入」は鏡のようにうつります |
 | <img src="images/blocks/setVideoTransparency.png" width="211" style="max-width:none" alt="ビデオの透明度を [50] にする"> | 0 でくっきり、100 でとうめい |
 
-**検出**
+**みつける**
 
 | ブロック | 説明 |
 |---|---|
-| <img src="images/blocks/startDetection.png" width="141" style="max-width:none" alt="顔の検出を始める"> | はじめて使うときはモデルを取りよせるので、少し時間がかかります。ビデオが「切」のときは自動で「入」になります |
-| <img src="images/blocks/stopDetection.png" width="141" style="max-width:none" alt="顔の検出を止める"> |  |
-| <img src="images/blocks/setLandmarksVisible.png" width="175" style="max-width:none" alt="検出した点を [隠す]"> | 「隠す」／「表示する」。見つけた顔の点と線は、**最初から** ステージに重ねて描かれます。いらないときは「隠す」で消します |
+| <img src="images/blocks/startDetection.png" width="152" style="max-width:none" alt="顔をみつけはじめる"> | はじめて使うときはモデルを取りよせるので、少し時間がかかります。ビデオが「切」のときは自動で「入」になります |
+| <img src="images/blocks/stopDetection.png" width="173" style="max-width:none" alt="顔をみつけるのをやめる"> | 顔をみつけるのをやめて、点と線を消します。ビデオはそのままです |
+| <img src="images/blocks/setLandmarksVisible.png" width="175" style="max-width:none" alt="みつけた点を [隠す]"> | 「隠す」／「表示する」。見つけた顔の点と線は、**最初から** ステージに重ねて描かれます。いらないときは「隠す」で消します |
 | <img src="images/blocks/isFound.png" width="149" style="max-width:none" alt="顔がみつかった"> | 顔が今うつっているかどうか。「もし」や「〜まで待つ」に入れて使います |
 
 **顔**（2 人うつっているときは、ステージの左にある顔を調べます）
 
 | ブロック | 説明 |
 |---|---|
-| <img src="images/blocks/facePosition.png" width="206" style="max-width:none" alt="顔の [鼻] の [x座標]"> | 顔の場所をステージの x 座標・y 座標で調べます。場所は 鼻・右目・左目・上くちびる・下くちびる・口の右はし・口の左はし・おでこ・あご から選べます |
+| <img src="images/blocks/facePosition.png" width="206" style="max-width:none" alt="顔の [鼻] の [x座標]"> | 顔の場所をステージの x座標・y座標で調べます。場所は 鼻・右目・左目・上くちびる・下くちびる・口の右はし・口の左はし・おでこ・あご から選べます |
 | <img src="images/blocks/faceExpression.png" width="178" style="max-width:none" alt="顔の [笑顔] の強さ"> | 笑顔・口を開ける・口をすぼめる・右目を閉じる・左目を閉じる・まゆを上げる の強さを 0〜100 で調べます。顔が見つかっていないときは空になります |
 
 ### おぼえておくこと
@@ -62,14 +62,15 @@ Google の [MediaPipe](https://ai.google.dev/edge/mediapipe/solutions/guide) を
 - 顔は同時に 2 つまで見つけます。ブロックが調べるのは、いつも **1 番目（ステージのいちばん左）** の顔です。
 - 見つかっていないとき、座標や強さのブロックは空になります。空のまま「x座標を ( ) にする」に入れると 0 になるので、「顔がみつかった」で確かめてから使います。
 - 場所のメニューには数を入れたブロックをはめることもできます。MediaPipe のランドマーク番号（顔は 0〜477）をそのまま指定できます。
-- 検出した点は、ステージに重ねて描かれる線（顔のりんかく・目・まゆ・口）と、場所のメニューで選べる 9 か所の丸です。スプライトより後ろ、ビデオより手前に出ます。
+- みつけた点は、ステージに重ねて描かれる線（顔のりんかく・目・まゆ・口）と、場所のメニューで選べる 9 か所の丸です。スプライトより後ろ、ビデオより手前に出ます。
+- 赤い停止ボタンを押すと、みつけるのも止まります（ビデオはそのままです）。もう一度使うときは「顔をみつけはじめる」を実行します。
 
 ### サンプルプログラム（顔についてくる赤い鼻）
 
-顔の検出を始めて、スプライト（赤い鼻）を鼻の場所に動かしつづけます。顔が見つからない間は、スプライトを隠します。
-検出した点は最初から表示されるので、表示するためのブロックは入れていません。
+顔をみつけはじめて、スプライト（赤い鼻）を鼻の場所に動かしつづけます。顔が見つからない間は、スプライトを隠します。
+みつけた点は最初から表示されるので、表示するためのブロックは入れていません。
 
-<img src="images/sample.png" width="581" alt="🏁 が押されたとき / 顔の検出を始める / ずっと { もし ＜顔がみつかった＞ なら { 表示する / x座標を (顔の [鼻] の [x座標])、y座標を (顔の [鼻] の [y座標]) にする } でなければ { 隠す } }">
+<img src="images/sample.png" width="581" alt="🏁 が押されたとき / 顔をみつけはじめる / ずっと { もし ＜顔がみつかった＞ なら { 表示する / x座標を (顔の [鼻] の [x座標])、y座標を (顔の [鼻] の [y座標]) にする } でなければ { 隠す } }">
 
 - [このサンプルを Xcratch で開く](https://xcratch.github.io/editor/#https://asondemita.github.io/xcx-ai-face/projects/face-tracking.sb3)（拡張機能も一緒に読みこまれます。🏁 を押して、カメラを許可してください）
 - ファイルは [projects/face-tracking.sb3](projects/face-tracking.sb3) です。
@@ -77,7 +78,20 @@ Google の [MediaPipe](https://ai.google.dev/edge/mediapipe/solutions/guide) を
 <iframe src="https://xcratch.github.io/editor/player#https://asondemita.github.io/xcx-ai-face/projects/face-tracking.sb3" width="540px" height="460px" allow="camera"></iframe>
 
 「鼻」を「右目」や「おでこ」に変えたり、スプライトのコスチュームをめがねや帽子にかえたりして、ためしてみましょう。
-点と線がじゃまなときは、「顔の検出を始める」の下に「検出した点を [隠す]」を入れます。
+点と線がじゃまなときは、「顔をみつけはじめる」の下に「みつけた点を [隠す]」を入れます。
+
+## うまく動かないとき
+
+- **「みつかった」がずっと false のまま**
+  - 「顔をみつけはじめる」を実行しましたか。このブロックを実行するまで、何もみつけません。
+  - 最初の 1 回は、プログラムとモデル（合わせて約 19MB）を読みこむので、数十秒かかることがあります。教室でいっせいに始めると、もっと時間がかかります。
+  - 赤い停止ボタンを押したあとは、もう一度「顔をみつけはじめる」を実行します。
+- **カメラの映像が出ない**
+  - ブラウザのアドレスバーにあるカメラのマークから、カメラを「許可」にして、ページを読みこみ直します。
+  - ほかのタブやアプリ（ビデオ通話など）がカメラを使っていたら、そちらを閉じます。
+- **しばらく待っても動かない**
+  - ページを読みこみ直して、もう一度ためします。
+  - 学校のネットワークでは、フィルタリングでプログラムやモデルが止められていることがあります。この拡張機能のプログラムとモデルは、すべて `asondemita.github.io` から読みこみます。このサイトが開けるか、先生に確かめてもらってください。
 
 ## 開発者向け
 

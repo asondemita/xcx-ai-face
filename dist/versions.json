@@ -2,6 +2,11 @@
   "extensionId": "aiFace",
   "versions": [
     {
+      "version": "0.1.7",
+      "buildDate": "2026-12-30T05:28:00.023Z",
+      "module": "0.1.7/aiFace.mjs"
+    },
+    {
       "version": "0.1.6",
       "buildDate": "2026-12-30T03:02:19.359Z",
       "module": "0.1.6/aiFace.mjs"
@@ -37,5 +42,5 @@
       "module": "0.1.0/aiFace.mjs"
     }
   ],
-  "latest": "0.1.6"
+  "latest": "0.1.7"
 }
