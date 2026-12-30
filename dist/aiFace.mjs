@@ -19,7 +19,7 @@ var translations$1 = {
 }
 };
 
-var version$1 = "0.1.6";
+var version$1 = "0.1.7";
 
 /**
  * This is an extension for Xcratch.
@@ -787,9 +787,9 @@ var ja = {
 	"aiFace.name": "AIカメラ（顔）",
 	"aiFace.videoToggle": "ビデオを [VIDEO_STATE] にする",
 	"aiFace.setVideoTransparency": "ビデオの透明度を [TRANSPARENCY] にする",
-	"aiFace.startDetection": "顔の検出を始める",
-	"aiFace.stopDetection": "顔の検出を止める",
-	"aiFace.setLandmarksVisible": "検出した点を [MODE]",
+	"aiFace.startDetection": "顔をみつけはじめる",
+	"aiFace.stopDetection": "顔をみつけるのをやめる",
+	"aiFace.setLandmarksVisible": "みつけた点を [MODE]",
 	"aiFace.isFound": "顔がみつかった",
 	"aiFace.facePosition": "顔の [PART] の [AXIS]",
 	"aiFace.faceExpression": "顔の [EXPRESSION] の強さ",
@@ -823,10 +823,10 @@ var translations = {
 	"aiFace.name": "AIカメラ（かお）",
 	"aiFace.videoToggle": "ビデオを [VIDEO_STATE] にする",
 	"aiFace.setVideoTransparency": "ビデオのとうめいどを [TRANSPARENCY] にする",
-	"aiFace.startDetection": "かおをみつけはじめる",
-	"aiFace.stopDetection": "かおをみつけるのをやめる",
+	"aiFace.startDetection": "かおを みつけはじめる",
+	"aiFace.stopDetection": "かおを みつけるのをやめる",
 	"aiFace.setLandmarksVisible": "みつけたてんを [MODE]",
-	"aiFace.isFound": "かおがみつかった",
+	"aiFace.isFound": "かおが みつかった",
 	"aiFace.facePosition": "かおの [PART] の [AXIS]",
 	"aiFace.faceExpression": "かおの [EXPRESSION] のつよさ",
 	"aiFace.videoState.on": "いり",
@@ -1088,6 +1088,7 @@ var ExtensionBlocks = /*#__PURE__*/function () {
    * @param {Runtime} runtime - the Scratch 3.0 runtime.
    */
   function ExtensionBlocks(runtime) {
+    var _this = this;
     _classCallCheck(this, ExtensionBlocks);
     /**
      * The Scratch 3.0 runtime.
@@ -1123,6 +1124,15 @@ var ExtensionBlocks = /*#__PURE__*/function () {
     this._overlayCtx = null;
     this._overlaySkinId = null;
     this._overlayDrawableId = null;
+
+    // The red stop button stops detecting, as the stop block does. The
+    // video stays as it is and the loaded model is kept. (The green flag
+    // stops everything first too; the start block then starts again.)
+    if (typeof runtime.on === 'function') {
+      runtime.on('PROJECT_STOP_ALL', function () {
+        return _this.stopDetection();
+      });
+    }
   }
 
   /**
@@ -1173,7 +1183,7 @@ var ExtensionBlocks = /*#__PURE__*/function () {
           blockType: BlockType.COMMAND,
           text: formatMessage({
             id: 'aiFace.startDetection',
-            default: '顔の検出を始める',
+            default: '顔をみつけはじめる',
             description: 'start detecting faces'
           })
         }, {
@@ -1181,7 +1191,7 @@ var ExtensionBlocks = /*#__PURE__*/function () {
           blockType: BlockType.COMMAND,
           text: formatMessage({
             id: 'aiFace.stopDetection',
-            default: '顔の検出を止める',
+            default: '顔をみつけるのをやめる',
             description: 'stop detecting faces'
           })
         }, {
@@ -1189,7 +1199,7 @@ var ExtensionBlocks = /*#__PURE__*/function () {
           blockType: BlockType.COMMAND,
           text: formatMessage({
             id: 'aiFace.setLandmarksVisible',
-            default: '検出した点を [MODE]',
+            default: 'みつけた点を [MODE]',
             description: 'show or hide the detected landmarks on the stage'
           }),
           arguments: {
@@ -1424,10 +1434,10 @@ var ExtensionBlocks = /*#__PURE__*/function () {
   }, {
     key: "_loadFileset",
     value: function _loadFileset() {
-      var _this = this;
+      var _this2 = this;
       if (!this._filesetPromise) {
         this._filesetPromise = rh.forVisionTasks(wasmBaseURL(extensionURL)).catch(function (error) {
-          _this._filesetPromise = null;
+          _this2._filesetPromise = null;
           throw error;
         });
       }
@@ -1441,7 +1451,7 @@ var ExtensionBlocks = /*#__PURE__*/function () {
   }, {
     key: "_loadTask",
     value: function _loadTask() {
-      var _this2 = this;
+      var _this3 = this;
       if (this._task) return Promise.resolve(this._task);
       if (!this._taskPromise) {
         this._taskPromise = this._loadFileset().then(function (fileset) {
@@ -1450,11 +1460,11 @@ var ExtensionBlocks = /*#__PURE__*/function () {
             return createTask(fileset, 'CPU', model);
           });
         }).then(function (task) {
-          _this2._task = task;
+          _this3._task = task;
           return task;
         }).catch(function (error) {
           // Forget the failure so the block can be tried again.
-          _this2._taskPromise = null;
+          _this3._taskPromise = null;
           // eslint-disable-next-line no-console
           console.error('AI Camera Face: failed to load the face detector', error);
           return null;
@@ -1471,12 +1481,12 @@ var ExtensionBlocks = /*#__PURE__*/function () {
   }, {
     key: "startDetection",
     value: function startDetection() {
-      var _this3 = this;
+      var _this4 = this;
       this._enabled = true;
       // Detection needs the camera, so turn it on when it is off.
       var video = this._videoElement() ? Promise.resolve() : this._enableVideo(!this._isMirrored());
       return Promise.all([video, this._loadTask()]).then(function () {
-        _this3._scheduleLoop();
+        _this4._scheduleLoop();
       });
     }
   }, {
@@ -1499,15 +1509,15 @@ var ExtensionBlocks = /*#__PURE__*/function () {
   }, {
     key: "_scheduleLoop",
     value: function _scheduleLoop() {
-      var _this4 = this;
+      var _this5 = this;
       if (this._loopScheduled) return;
       if (!this._enabled) return;
       if (typeof requestAnimationFrame !== 'function') return;
       this._loopScheduled = true;
       requestAnimationFrame(function () {
-        _this4._loopScheduled = false;
-        _this4._detectFrame();
-        _this4._scheduleLoop();
+        _this5._loopScheduled = false;
+        _this5._detectFrame();
+        _this5._scheduleLoop();
       });
     }
 
@@ -1631,7 +1641,7 @@ var ExtensionBlocks = /*#__PURE__*/function () {
   }, {
     key: "setLandmarksVisible",
     value: function setLandmarksVisible(args) {
-      this._landmarksVisible = Cast.toString(args.MODE) === 'show';
+      this._landmarksVisible = Cast.toString(args.MODE) !== 'hide';
       this._drawOverlay();
     }
 
@@ -1663,7 +1673,7 @@ var ExtensionBlocks = /*#__PURE__*/function () {
   }, {
     key: "_drawOverlay",
     value: function _drawOverlay() {
-      var _this5 = this;
+      var _this6 = this;
       // Nothing to clear when the overlay was never shown.
       if (!this._landmarksVisible && this._overlaySkinId === null) return;
       if (!this._ensureOverlay()) return;
@@ -1678,9 +1688,9 @@ var ExtensionBlocks = /*#__PURE__*/function () {
           };
         };
         this._detections.forEach(function (face) {
-          _this5._drawLines(ctx, face.landmarks, dc.FACE_LANDMARKS_CONTOURS, OVERLAY_COLOR, 1.5, point);
+          _this6._drawLines(ctx, face.landmarks, dc.FACE_LANDMARKS_CONTOURS, OVERLAY_COLOR, 1.5, point);
           // The points the part menu offers (nose, eyes, lips, ...).
-          _this5._drawDots(ctx, FACE_PARTS.map(function (part) {
+          _this6._drawDots(ctx, FACE_PARTS.map(function (part) {
             return face.landmarks[part.value];
           }), OVERLAY_COLOR, 3, point);
         });
